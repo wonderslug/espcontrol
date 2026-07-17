@@ -25,7 +25,7 @@ wifi:
 # ---------------------------------------------------------------------------
 packages:
   setup:
-    url: https://github.com/jtenniswood/espcontrol/
+    url: https://github.com/wonderslug/espcontrol/
     ref: ${espcontrol_version}
     files:
       - common/addon/api_encryption_dynamic.yaml
