@@ -880,6 +880,39 @@ bool ArtworkImage::fill_fit_background_(uint8_t *buffer, int width, int height,
   return true;
 }
 
+void ArtworkImage::paint_padding(uint8_t r, uint8_t g, uint8_t b) {
+  if (this->type_ != image::ImageType::IMAGE_TYPE_RGB565) return;
+  if (!this->buffer_) return;
+  int w = this->buffer_width_;
+  int h = this->buffer_height_;
+  int cw = this->buffer_content_width_;
+  int ch = this->buffer_content_height_;
+  int ox = this->buffer_offset_x_;
+  int oy = this->buffer_offset_y_;
+  if (w <= 0 || h <= 0) return;
+  if (cw >= w && ch >= h) return;
+
+  uint16_t rgb565 = (uint16_t) ((((r >> 3) & 0x1F) << 11) | (((g >> 2) & 0x3F) << 5) | ((b >> 3) & 0x1F));
+  uint8_t hi = (uint8_t) (rgb565 >> 8);
+  uint8_t lo = (uint8_t) (rgb565 & 0xFF);
+
+  for (int y = 0; y < h; y++) {
+    bool row_has_content = (y >= oy && y < oy + ch);
+    for (int x = 0; x < w; x++) {
+      if (row_has_content && x >= ox && x < ox + cw) continue;
+      int pos = (x + y * w) * 2;
+      if (this->is_big_endian_) {
+        this->buffer_[pos] = hi;
+        this->buffer_[pos + 1] = lo;
+      } else {
+        this->buffer_[pos] = lo;
+        this->buffer_[pos + 1] = hi;
+      }
+    }
+  }
+  this->invalidate_lvgl_cache_();
+}
+
 bool ArtworkImage::claim_owner(ImageResultObserver& observer) {
   if (this->get_update_interval() != SCHEDULER_DONT_RUN || this->is_busy_() ||
       this->has_on_finished_callbacks() || this->has_on_error_callbacks() ||
