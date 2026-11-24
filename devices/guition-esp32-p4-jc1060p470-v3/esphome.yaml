@@ -20,7 +20,7 @@ substitutions:
 
 packages:
   setup:
-    url: https://github.com/jtenniswood/espcontrol/
+    url: https://github.com/wonderslug/espcontrol/
     ref: ${espcontrol_version}
     files:
       - common/addon/device_builder_${network_transport}.yaml
