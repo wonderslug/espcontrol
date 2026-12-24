@@ -33,6 +33,9 @@ refresh = next((a['if'] for a in scripts['time_update']['then'] if 'if' in a and
 assert refresh is not None, 'Minute-boundary time_update does not refresh the screensaver'
 assert 'clock_screensaver_refresh_presentation' in str(scripts['show_clock_view'])
 assert 'clock_screensaver_update_time' in str(scripts['clock_screensaver_refresh_presentation'])
+presentation = scripts['clock_screensaver_refresh_presentation']['then'][0]['if']
+assert {'clock_label', 'clock_date_label', 'am_pm_label'} <= set(presentation['then'][0]['lvgl.widget.hide']), \
+    'Sensor presentation must hide the whole clock, including AM/PM'
 assert 'clock_label' not in str(backlight['interval']), 'Clock rendering must not depend on a periodic interval'
 assert 'clock_screensaver_update_time' not in str(backlight['interval'])
 
@@ -52,7 +55,16 @@ using espcontrol::DisplayMode;
 struct Time { int hour = 12, minute = 59; bool valid = true; int day_of_month = 9, month = 10, year = 2026;
   bool is_valid() const { return valid; } };
 struct Clock { Time value; Time now() const { return value; } } panel_time, homeassistant_time;
-struct Widget { std::string text; int writes = 0; bool hidden = true; } label, overlay, date;
+struct Widget { std::string text; int writes = 0; bool hidden = true;
+  int x = 100, y = 50, w = 200, h = 80; } label, overlay, date, am_pm;
+auto *am_pm_label = &am_pm;
+using lv_coord_t = int;
+void lv_obj_update_layout(Widget *) {}
+int lv_obj_get_width(Widget *w) { return w->w; }
+int lv_obj_get_height(Widget *w) { return w->h; }
+int lv_obj_get_x(Widget *w) { return w->x; }
+int lv_obj_get_y(Widget *w) { return w->y; }
+void lv_obj_set_pos(Widget *w, int x, int y) { w->x = x; w->y = y; }
 auto *clock_label = &label;
 auto *clock_screensaver = &overlay;
 auto *clock_date_label = &date;
@@ -83,6 +95,7 @@ void time_update() {
   if (visible) render();
 }
 int main() {
+  am_pm.w = 40; am_pm.h = 20;
   render(); // Entry refreshes immediately, before the next minute callback.
   assert(label.text == "12:59" && drift_minute == 59);
   panel_time.value = {13, 0, true};
@@ -91,12 +104,14 @@ int main() {
   clock_format_12h = true;
   time_update();
   assert(label.text == "1:00");
+  assert(!am_pm.hidden && am_pm.text == "PM");
+  assert(am_pm.x == 260 && am_pm.y == 110); // Bottom-right of the clock.
   panel_time.value = {0, 0, true};
   time_update();
-  assert(label.text == "12:00");
+  assert(label.text == "12:00" && am_pm.text == "AM");
   clock_format_12h = false;
   time_update();
-  assert(label.text == "00:00" && date.hidden);
+  assert(label.text == "00:00" && date.hidden && am_pm.hidden);
   clock_screensaver_show_date.state = true;
   panel_time.value.day_of_month = 31;
   panel_time.value.month = 12;

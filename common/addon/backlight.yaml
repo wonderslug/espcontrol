@@ -1839,6 +1839,7 @@ script:
           if (id(screensaver_sensor_presentation_active)) return;
           apply_clock_screensaver_text_color(id(clock_label), id(schedule_clock_text_color).state);
           apply_clock_screensaver_text_color(id(clock_date_label), id(schedule_clock_text_color).state);
+          apply_clock_screensaver_text_color(id(am_pm_label), id(schedule_clock_text_color).state);
           auto time = panel_time_or_fallback(id(panel_time).now(), id(homeassistant_time).now());
           const bool show_date = id(clock_screensaver_show_date).state && time.is_valid();
           if (show_date) {
@@ -1859,10 +1860,10 @@ script:
             position_clock_screensaver_label(id(clock_screensaver), id(clock_label), time.minute,
                                              show_date ? id(clock_date_label) : nullptr);
             if (!use_12h) {
-              lv_obj_add_flag(id(am_pm_label), LV_OBJ_FLAG_HIDDEN);
+              espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(am_pm_label), true);
             } else {
               lv_label_set_text(id(am_pm_label), time.hour < 12 ? "AM" : "PM");
-              lv_obj_clear_flag(id(am_pm_label), LV_OBJ_FLAG_HIDDEN);
+              espcontrol::lvgl_flags::set<LV_OBJ_FLAG_HIDDEN>(id(am_pm_label), false);
               lv_obj_update_layout(id(am_pm_label));
               lv_coord_t lw = lv_obj_get_width(id(clock_label));
               lv_coord_t lh = lv_obj_get_height(id(clock_label));
@@ -1943,7 +1944,7 @@ script:
           condition:
             lambda: 'return id(screensaver_sensor_presentation_active);'
           then:
-            - lvgl.widget.hide: [clock_label, clock_date_label]
+            - lvgl.widget.hide: [clock_label, clock_date_label, am_pm_label]
             - lvgl.widget.show: screensaver_sensor_reading
             - script.execute: screensaver_sensor_render
           else:
