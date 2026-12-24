@@ -110,6 +110,10 @@ struct BtnSlot {
 };
 struct lv_disp_t {};
 struct lv_font_t { int line_height = 16; };
+struct lv_point_t { int x = 0; int y = 0; };
+constexpr int LV_COORD_MAX = 0x1fffffff;
+constexpr int LV_TEXT_FLAG_NONE = 0;
+inline void lv_text_get_size(lv_point_t *, const char *, const lv_font_t *, int, int, int, int) {}
 using lv_coord_t = int;
 using lv_style_selector_t = int;
 using lv_color_t = int;
