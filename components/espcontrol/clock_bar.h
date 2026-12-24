@@ -765,6 +765,20 @@ inline void set_clock_bar_time_use_12h(bool use_12h) {
   clock_bar_time_use_12h() = use_12h;
 }
 
+// In 12-hour mode the time label carries an " am"/" pm" suffix; measure the
+// worst-case "00:00 pm" string from the label's own font so the box fits the
+// suffix across per-device font sizes, staying constant as the time changes.
+inline int clock_bar_time_box_width(lv_obj_t *display_time, int time_width) {
+  if (!display_time || !clock_bar_time_use_12h()) return time_width;
+  const lv_font_t *font = lv_obj_get_style_text_font(display_time, LV_PART_MAIN);
+  if (!font) return time_width;
+  lv_point_t size;
+  lv_text_get_size(&size, "00:00 pm", font, 0, 0, LV_COORD_MAX,
+                   LV_TEXT_FLAG_NONE);
+  const int measured = size.x + 8;  // padding so glyph edges are not clipped
+  return std::max(time_width, measured);
+}
+
 inline void apply_clock_bar_fixed_layout(lv_obj_t *temperature_label,
                                          lv_obj_t *display_time,
                                          lv_obj_t *network_status_button,
@@ -778,20 +792,8 @@ inline void apply_clock_bar_fixed_layout(lv_obj_t *temperature_label,
   if (time_width < 62) time_width = 62;
   if (time_width > 96) time_width = 96;
 
-  // In 12-hour mode the time label carries an " am"/" pm" suffix; measure the
-  // worst-case "00:00 pm" string from the label's own font so the box fits the
-  // suffix across per-device font sizes, staying constant as the time changes.
   // Done before sizing the left text so it stops short of the wider time box.
-  if (display_time && clock_bar_time_use_12h()) {
-    const lv_font_t *font = lv_obj_get_style_text_font(display_time, LV_PART_MAIN);
-    if (font) {
-      lv_point_t size;
-      lv_text_get_size(&size, "00:00 pm", font, 0, 0, LV_COORD_MAX,
-                       LV_TEXT_FLAG_NONE);
-      int measured = size.x + 8;  // padding so glyph edges are not clipped
-      if (measured > time_width) time_width = measured;
-    }
-  }
+  time_width = clock_bar_time_box_width(display_time, time_width);
 
   auto &left_state = clock_bar_left_text_state();
   // Use the available space up to the centred clock for fractional and
