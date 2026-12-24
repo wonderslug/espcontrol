@@ -1,7 +1,7 @@
 # Loaded after the device manifest by the public wrappers only.
 substitutions:
   espcontrol_component_ref: ${espcontrol_version}
-  cover_art_placeholder_file: "https://raw.githubusercontent.com/jtenniswood/espcontrol/${espcontrol_version}/common/assets/cover_art_placeholder.svg"
+  cover_art_placeholder_file: "https://raw.githubusercontent.com/wonderslug/espcontrol/${espcontrol_version}/common/assets/cover_art_placeholder.svg"
   # Recognise vMAJOR.MINOR.PATCH with an optional prerelease suffix.
   espcontrol_release_parts: ${espcontrol_version[1:].split("-")[0].split(".")}
   espcontrol_is_release: >-

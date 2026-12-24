@@ -12,7 +12,7 @@
     "deviceProfiles": 11,
     "cardTypes": 46,
     "entityNames": 119,
-    "icons": 505,
+    "icons": 509,
     "structuralIcons": 28,
     "compatibilityFixtureGroups": 2
   },
@@ -724,6 +724,7 @@
             "clock_bar_item_gap": "\"96\"",
             "clock_bar_visual_gap": "\"12\"",
             "clock_font_size": "\"140\"",
+            "clock_ampm_font_size": "\"35\"",
             "clock_date_font": "font_text_body",
             "clock_cx": "\"240\"",
             "clock_cy": "\"400\"",
@@ -1428,6 +1429,7 @@
             "clock_bar_item_gap": "\"96\"",
             "clock_bar_visual_gap": "\"12\"",
             "clock_font_size": "\"170\"",
+            "clock_ampm_font_size": "\"42\"",
             "clock_cx": "\"360\"",
             "clock_cy": "\"360\"",
             "screen_saver_clock_min_brightness": "\"1\"",
@@ -1982,6 +1984,7 @@
             "clock_bar_item_gap": "\"80\"",
             "clock_bar_visual_gap": "\"10\"",
             "clock_font_size": "\"200\"",
+            "clock_ampm_font_size": "\"50\"",
             "clock_cx": "\"512\"",
             "clock_cy": "\"300\"",
             "screen_saver_clock_min_brightness": "\"1\"",
@@ -9594,6 +9597,16 @@
         "name": "Car Electric",
         "codepoint": "F0B6C",
         "mdi": "car-electric"
+      },
+      {
+        "name": "Car Estate",
+        "codepoint": "F07A8",
+        "mdi": "car-estate"
+      },
+      {
+        "name": "Car Pickup",
+        "codepoint": "F07AA",
+        "mdi": "car-pickup"
       },
       {
         "name": "Cast",

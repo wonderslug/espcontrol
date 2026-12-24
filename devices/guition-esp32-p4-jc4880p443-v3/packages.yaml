@@ -37,6 +37,7 @@ substitutions:
   clock_bar_item_gap: "96"
   clock_bar_visual_gap: "12"
   clock_font_size: "140"
+  clock_ampm_font_size: "35"
   clock_date_font: font_text_body
   clock_cx: "240"
   clock_cy: "400"
@@ -142,6 +143,8 @@ packages:
   screen_art:      !include ../../common/device/screen_cover_art.yaml
   screen_camera:   !include ../../common/device/screen_camera_screensaver.yaml
   image_cards:     !include ../../common/device/image_cards_6.yaml
+  screen_notification: !include ../../common/device/screen_notification_popup.yaml
+  screen_image_notification: !include ../../common/device/screen_image_notification.yaml
   # ---------------------------------------------------------------------------
   # Main page and dynamic sensor subscriptions (after setup screens)
   # ---------------------------------------------------------------------------
