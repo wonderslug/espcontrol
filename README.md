@@ -12,7 +12,7 @@ EspControl lets you put the Home Assistant controls you use every day onto a ded
 
 You do not need to write code, edit YAML, or build your own ESPHome setup. Install the firmware from a web browser, connect the screen to WiFi, add it to Home Assistant, then choose what appears on the display from the screen's built-in setup page.
 
-**Upstream documentation and install guide:** [jtenniswood.github.io/espcontrol](https://espcontrol.app/)
+**Upstream documentation and install guide:** [espcontrol.app](https://espcontrol.app/)
 
 ## Using This Fork
 
